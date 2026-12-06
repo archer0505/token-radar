@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAUNCH RADAR — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>LAUNCH RADAR</h1>
+      <p>Protocols that record no token yet, ranked by what a launch would be worth</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="method" id="method"></section>
+<section class="integrity" id="integrity" aria-label="Integrity checks"></section>
+
+<section class="controls" aria-label="Filters">
+  <input id="q" type="search" placeholder="Search protocol, category, chain…" aria-label="Search">
+  <select id="cat" aria-label="Category"></select>
+  <select id="chain" aria-label="Chain"></select>
+  <select id="tier" aria-label="Tier">
+    <option value="">All tiers</option><option>S</option><option>A</option><option>B</option><option>C</option>
+  </select>
+  <label class="check"><input type="checkbox" id="watch"> Watchlist only (≥$50M)</label>
+  <label class="check"><input type="checkbox" id="hot"> Hot signal ≥60</label>
+  <button id="csv" type="button">Export CSV</button>
+  <span class="count" id="count"></span>
+</section>
+
+<section class="compare" id="compare" aria-label="Compare pinned protocols"></section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocols match these filters. Clear the search or widen the tier.</p>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<footer>
+  <p>Implied value is this board's own model claim, not a prediction that a token will launch.
+  “Records no token” means the sealed DefiLlama snapshot carries no gecko_id/symbol for it — not proof none exists.
+  Wrapped, staked, bridged and exchange products of live tokens are excluded, as are the
+  <span id="livecount"></span> protocols whose token already trades.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
